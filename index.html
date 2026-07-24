@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>iRacing Radar for Kapps</title>
+    <base href="./" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <style>
+      :root,
+      html,
+      body,
+      #overlay,
+      #stage,
+      #radar {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="overlay" aria-label="iRacing proximity radar">
+      <section id="stage">
+        <div id="radar" class="inactive" aria-hidden="true">
+          <div id="rear-sensor" class="proximity-sensor"></div>
+          <div id="front-sensor" class="proximity-sensor"></div>
+          <div id="left-cars" class="side-cars"></div>
+          <div id="right-cars" class="side-cars"></div>
+          <div class="radar-grid">
+            <i class="lane-line lane-line-front"></i>
+            <i class="lane-line lane-line-rear"></i>
+            <i class="self-car"></i>
+          </div>
+        </div>
+      </section>
+      <aside id="status">WAITING FOR KAPPS</aside>
+      <aside id="debug" hidden>
+        <span id="debug-connection">OFFLINE</span>
+        <span id="debug-proximity">F — · R —</span>
+        <span id="debug-spotter">CLEAR</span>
+      </aside>
+    </main>
+    <script type="module" src="./src/app.js?v=8"></script>
+  </body>
+</html>

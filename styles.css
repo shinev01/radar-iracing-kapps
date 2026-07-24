@@ -1,0 +1,246 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#overlay,
+#stage,
+#radar {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+body {
+  position: relative;
+}
+
+#overlay {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+#stage {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  overflow: visible;
+  transform: scale(var(--radar-scale, 1));
+  transform-origin: center;
+}
+
+#radar {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 400px;
+  opacity: 1;
+  transition: opacity 300ms linear;
+}
+
+html,
+body,
+#overlay,
+#stage,
+#radar,
+#radar * {
+  pointer-events: none !important;
+}
+
+#radar.inactive {
+  opacity: 0.12;
+}
+
+.proximity-sensor {
+  position: absolute;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(216 175 15 / 80%) 0%,
+    rgb(216 175 15 / 0%) 70%
+  );
+  z-index: 1;
+  transition: clip-path 150ms linear;
+  pointer-events: none;
+}
+
+#front-sensor {
+  top: 2px;
+  clip-path: inset(0 0 100% 0);
+}
+
+#rear-sensor {
+  bottom: 48px;
+  clip-path: inset(100% 0 0 0);
+}
+
+.radar-grid {
+  position: absolute;
+  top: 77px;
+  left: 50px;
+  width: 200px;
+  height: 200px;
+  filter:
+    drop-shadow(0 0 2px rgb(0 0 0 / 95%))
+    drop-shadow(0 0 1px rgb(255 255 255 / 55%));
+  z-index: 3;
+}
+
+.radar-grid::before,
+.radar-grid::after,
+.lane-line {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  content: "";
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--grid-color, white) 12.3%,
+    var(--grid-color, white) 87.8%,
+    transparent 100%
+  );
+  opacity: var(--grid-opacity, 1);
+}
+
+.radar-grid::before {
+  top: 0;
+  left: 99px;
+  width: 2px;
+  height: 200px;
+}
+
+.radar-grid::after {
+  top: 99px;
+  left: 0;
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--grid-color, white) 12.3%,
+    var(--grid-color, white) 87.8%,
+    transparent 100%
+  );
+  opacity: calc(var(--grid-opacity, 1) * 0.5);
+}
+
+.lane-line {
+  left: 40px;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--grid-color, white) 12.3%,
+    var(--grid-color, white) 87.8%,
+    transparent 100%
+  );
+  opacity: calc(var(--grid-opacity, 1) * 0.5);
+}
+
+.lane-line-front {
+  top: 75px;
+}
+
+.lane-line-rear {
+  top: 124px;
+}
+
+.self-car {
+  position: absolute;
+  top: 75px;
+  left: 88px;
+  width: 24px;
+  height: 50px;
+  border-radius: 3px;
+  background: var(--grid-color, white);
+}
+
+.side-cars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.side-car {
+  position: absolute;
+  width: 139px;
+  height: 50px;
+  background: radial-gradient(
+    circle at 1px 11px,
+    rgb(234 6 0 / 80%) 0%,
+    rgb(234 6 0 / 0%) 100%
+  );
+  transition: top 150ms linear, opacity 120ms linear;
+}
+
+#left-cars .side-car {
+  left: 10px;
+  transform: rotate(180deg);
+}
+
+#right-cars .side-car {
+  right: 10px;
+}
+
+#radar.dark {
+  --grid-color: #111;
+}
+
+#status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: clamp(9px, 2.5vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-align: center;
+}
+
+#status:empty {
+  display: none;
+}
+
+#debug {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgb(255 255 255 / 72%);
+  font-size: clamp(8px, 2vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#debug[hidden] {
+  display: none;
+}
+
+.debug-enabled #status {
+  bottom: 18px;
+}
